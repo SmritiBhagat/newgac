@@ -1,0 +1,171 @@
+{
+  "project_name": "Premium UAE Law Firm - Award Worthy",
+  "art_direction": "The Desert's Edge & The Weight of the Law. A synthesis of 'Old Money Tech' and high-end editorial print. The design should feel authoritative, elegant, and deeply rooted in the UAE context, blending pristine modern architecture with timeless legal tradition.",
+  "theme": "Light theme primarily. Deep, stark contrast. No AI-slop gradients. Matte finishes and subtle architectural textures.",
+  
+  "typography": {
+    "strategy": "Editorial pairing. A delicate, high-contrast Serif for sweeping authority, paired with a sharp, geometric Sans for modern precision.",
+    "english": {
+      "headings": {
+        "family": "Cormorant Garamond, serif",
+        "weights": [300, 400, 600],
+        "style": "tracking-tight, leading-[0.9] to leading-none. Use italics sparingly for artistic emphasis."
+      },
+      "body": {
+        "family": "Outfit, sans-serif",
+        "weights": [300, 400, 500],
+        "style": "tracking-normal, leading-relaxed."
+      }
+    },
+    "arabic": {
+      "headings": {
+        "family": "Amiri, serif",
+        "weights": [400, 700],
+        "style": "leading-tight. Amiri complements Cormorant beautifully."
+      },
+      "body": {
+        "family": "Tajawal, sans-serif",
+        "weights": [400, 500],
+        "style": "leading-relaxed."
+      }
+    },
+    "scale": {
+      "h1": "text-5xl md:text-7xl lg:text-[7vw] leading-[0.85] tracking-tighter",
+      "h2": "text-4xl md:text-5xl lg:text-6xl leading-none",
+      "h3": "text-2xl md:text-3xl lg:text-4xl",
+      "body_large": "text-lg md:text-xl text-foreground/80",
+      "body": "text-base text-foreground/70",
+      "labels": "text-xs uppercase tracking-[0.2em] font-medium"
+    },
+    "font_imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Outfit:wght@300;400;500&family=Tajawal:wght@400;500&display=swap');"
+    ]
+  },
+  
+  "colors": {
+    "palette": {
+      "background": "#F9F8F6",
+      "foreground": "#0A0A0A",
+      "surface": "#FFFFFF",
+      "border": "#E5E3DB",
+      "primary": "#0A0A0A",
+      "primary_foreground": "#F9F8F6",
+      "accent_gold": "#C1A073",
+      "accent_slate": "#1E293B",
+      "muted": "#F0EFE9",
+      "muted_foreground": "#6B6A65"
+    },
+    "dashboard_specific": {
+      "background": "#F3F2EE",
+      "surface": "#FFFFFF",
+      "danger": "#7F1D1D",
+      "success": "#14532D"
+    }
+  },
+
+  "visual_enhancers": {
+    "textures": "Use the sand/marble textures provided in image_urls as subtle background blends (opacity 5-10%, mix-blend-multiply) in the hero and manifesto sections.",
+    "borders": "Ultra-thin, 1px solid borders using `border-border`. No soft rounded corners. Use sharp edges (`rounded-none`) or extremely subtle (`rounded-sm`) to maintain architectural severity.",
+    "shadows": "Avoid heavy drop shadows. Rely on 1px borders and slight negative space for separation. If shadow is needed (e.g., sticky header), use `shadow-[0_4px_30px_rgba(0,0,0,0.03)]`.",
+    "image_treatment": "Images should be desaturated by 20-30% via CSS (`saturate-75`) to feel editorial. Use 'clipped frames'—images inside strict geometric bounding boxes, sometimes overlapping the grid."
+  },
+
+  "components": {
+    "buttons": "Sharp edges (`rounded-none`), solid primary background for main CTAs. Hover state should use a Framer Motion reveal or a simple background shift. Example: `bg-primary text-primary-foreground hover:bg-accent_gold transition-colors duration-500`.",
+    "forms": "Editorial print style. Instead of full bordered boxes, use `border-b` only (`border-t-0 border-l-0 border-r-0 rounded-none bg-transparent`). Focus state deepens the bottom border color. Large text for inputs.",
+    "marquee": "Slow, organic. Use `react-fast-marquee`. Content: 'JUSTICE · PRECISION · AUTHORITY · العدالة · الدقة · السلطة'. Pale background (`bg-muted`), small tracked-out text.",
+    "manifesto_chapters": "Numbered list (`01`, `02`, `03`) in massive serif type, acting as structural anchors for the scrolling content."
+  },
+
+  "grids_layouts": {
+    "marketing": {
+      "style": "The Swiss Grid mixed with Tetris Asymmetry. Use a 12-column grid (`grid-cols-12`) but span elements uncommonly (e.g., `col-span-4`, then empty `col-span-2`, then `col-span-6`).",
+      "spacing": "Extreme negative space. Use `py-32`, `py-48` for section gaps. `gap-8` or `gap-16` within grids."
+    },
+    "dashboard": {
+      "style": "High Density, Swiss Brutalist. Strict 3 or 4 column grid. Every pixel utilized. Sharp borders, monochrome.",
+      "spacing": "Tight, efficient (`p-4`, `p-6`). `gap-4`."
+    }
+  },
+
+  "motion": {
+    "philosophy": "Premium, deliberate, never bouncy. Eases should be long and smooth.",
+    "smooth_scroll": "MANDATORY: Use `lenis` for smooth scrolling on the marketing site. Do not use for the dashboard.",
+    "kinetic_hero": "On-load masked line-by-line reveal. Wrap each line of the H1 in a `overflow-hidden` div. Animate the text `motion.span` inside it from `y: 100%` to `y: 0%` over `1.5s` with `ease: [0.16, 1, 0.3, 1]`.",
+    "scroll_reveals": "Use `framer-motion` `whileInView`. Elements should fade in and translate slightly up (`y: 30`, `opacity: 0` to `y: 0`, `opacity: 1`). Stagger children for lists."
+  },
+
+  "3d_libraries": {
+    "parallax_hero": "Use `framer-motion` to create a subtle parallax effect on the hero background image. Tie the `y` value to `useScroll()` so the image moves slightly slower than the foreground content, creating depth."
+  },
+
+  "accessibility": {
+    "rtl_support": "CRITICAL: The site must support Arabic. Use logical Tailwind properties universally: `ms-`, `me-`, `ps-`, `pe-`, `border-s`, `border-e`, `text-start`, `text-end`. DO NOT use `ml-`, `pr-`, `text-left`.",
+    "contrast": "Maintain strict contrast. Obsidian text on Bone White background easily passes APCA. Gold accents on white must be tested; use them for decorative elements or thick/large text.",
+    "testing": "All interactive elements MUST include `data-testid` (e.g., `data-testid=\"consultation-submit-btn\"`)."
+  },
+
+  "image_urls": {
+    "hero_backgrounds": [
+      {
+        "url": "https://images.pexels.com/photos/18889488/pexels-photo-18889488.jpeg",
+        "description": "Museum of the Future, Dubai. Perfect abstract architectural hero.",
+        "category": "hero"
+      },
+      {
+        "url": "https://images.pexels.com/photos/36168070/pexels-photo-36168070.jpeg",
+        "description": "Dubai Skyscrapers. Good for 'Corporate Practice Area'.",
+        "category": "practice_areas"
+      }
+    ],
+    "team_portraits": [
+      {
+        "url": "https://images.pexels.com/photos/38643224/pexels-photo-38643224.jpeg",
+        "description": "Professional lawyer in robes. Use for the Attorneys/Team section.",
+        "category": "team"
+      }
+    ],
+    "textures_and_office": [
+      {
+        "url": "https://images.unsplash.com/photo-1704655295066-681e61ecca6b",
+        "description": "Elegant sleek law office desk. Use for consultation booking section background or contact.",
+        "category": "consultation"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1524207874394-5ec7c8c8e1a6",
+        "description": "Sand dune abstract texture. Use as a very subtle, low-opacity background blend in the manifesto.",
+        "category": "texture"
+      },
+      {
+        "url": "https://images.pexels.com/photos/4709477/pexels-photo-4709477.jpeg",
+        "description": "Luxury white marble. Can be used for card backgrounds or specific practice area spotlights.",
+        "category": "texture"
+      }
+    ]
+  },
+
+  "instructions_to_main_agent": [
+    "1. Setup standard React + Vite + Tailwind + Shadcn environment. Ensure Framer Motion and Lucide-React are installed.",
+    "2. Add the font imports to `index.css`. Extend the Tailwind config with the custom colors, fonts (`font-serif`, `font-sans`, `font-arabic-serif`, `font-arabic-sans`), and sharp border radii.",
+    "3. Implement RTL: Create a context or simple state to toggle `<html dir='rtl' lang='ar'>`. Use Tailwind logical properties EXCLUSIVELY (`ms-`, `pe-`, `text-start`, etc.) so the layout automatically flips.",
+    "4. Routing: Setup React Router. Routes: `/` (Marketing Home), `/admin/login`, `/admin/dashboard`.",
+    "5. Marketing Hero: Build the 'Kinetic Hero'. A large `Cormorant Garamond` (or `Amiri` if Arabic) headline wrapped in `overflow-hidden` for a line-by-line reveal via framer-motion. Background uses the Dubai architecture image with a subtle parallax effect.",
+    "6. Manifesto Section: Use the 'Tetris' grid. Numbered chapters (01, 02) with massive typography. Add the sand texture as a low-opacity background.",
+    "7. Editorial Marquee: Implement a slow-moving marquee separating sections.",
+    "8. Booking Form: Customize Shadcn inputs to look like editorial print (bottom borders only).",
+    "9. Admin Dashboard: Build a distinct, card-less, high-density table view for managing inquiries. It should feel strictly utilitarian compared to the artistic marketing site.",
+    "10. Add `data-testid` to all forms, links, and buttons.",
+    "11. Ensure dark/light theme logic is not forced here—stick purely to the defined Light Editorial Theme for maximum artistic impact."
+  ],
+
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "Avoid generic centered layouts and simplistic gradients.",
+    "Use glass-morphism effects carefully, prioritizing optical clarity and 1px borders.",
+    "Never use `transition: all`. Always specify properties to avoid breaking transforms.",
+    "Do not center align the app container in CSS.",
+    "Every interaction needs micro-animations (hover states, focus).",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Use sonner for toasts.",
+    "Strictly avoid placeholder images. Use only the provided image URLs."
+  ]
+}
