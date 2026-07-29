@@ -207,16 +207,24 @@ async def list_consultations(status: Optional[str] = None, admin: dict = Depends
 
 @api_router.get("/consultations/stats")
 async def consultation_stats(admin: dict = Depends(get_current_admin)):
-    total = await db.consultations.count_documents({})
-    new = await db.consultations.count_documents({"status": "new"})
-    contacted = await db.consultations.count_documents({"status": "contacted"})
-    scheduled = await db.consultations.count_documents({"status": "scheduled"})
-    closed = await db.consultations.count_documents({"status": "closed"})
-    by_area = {}
-    for area in PRACTICE_AREAS:
-        by_area[area] = await db.consultations.count_documents({"practice_area": area})
-    return {"total": total, "new": new, "contacted": contacted,
-            "scheduled": scheduled, "closed": closed, "by_area": by_area}
+    pipeline = [{"$facet": {
+        "by_status": [{"$group": {"_id": "$status", "count": {"$sum": 1}}}],
+        "by_area": [{"$group": {"_id": "$practice_area", "count": {"$sum": 1}}}],
+        "total": [{"$count": "count"}],
+    }}]
+    res = await db.consultations.aggregate(pipeline).to_list(1)
+    facet = res[0] if res else {"by_status": [], "by_area": [], "total": []}
+    status_counts = {d["_id"]: d["count"] for d in facet["by_status"]}
+    area_counts = {d["_id"]: d["count"] for d in facet["by_area"]}
+    total = facet["total"][0]["count"] if facet["total"] else 0
+    return {
+        "total": total,
+        "new": status_counts.get("new", 0),
+        "contacted": status_counts.get("contacted", 0),
+        "scheduled": status_counts.get("scheduled", 0),
+        "closed": status_counts.get("closed", 0),
+        "by_area": {area: area_counts.get(area, 0) for area in PRACTICE_AREAS},
+    }
 
 
 @api_router.patch("/consultations/{consult_id}", response_model=Consultation)
@@ -242,10 +250,14 @@ async def delete_consultation(consult_id: str, admin: dict = Depends(get_current
 
 app.include_router(api_router)
 
+# Credentialed CORS: cookies use SameSite=None+Secure, so wildcard origins are
+# invalid. Allow the explicit FRONTEND_URL plus any emergent preview/deployed
+# subdomain via regex, keeping allow_credentials working in production.
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=True,
     allow_origins=[os.environ.get('FRONTEND_URL', 'http://localhost:3000'), 'http://localhost:3000'],
+    allow_origin_regex=r"https://.*\.emergentagent\.com",
     allow_methods=["*"],
     allow_headers=["*"],
 )
